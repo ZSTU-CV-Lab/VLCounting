@@ -1,0 +1,70 @@
+DIR: 
+  dataset: "DIR_OF_FSC147_DATASET" # Remeber to download and place the generated txt file for dataset splitation! 
+  exp: "bmnet+_pretrained" # If you unzip the provided checkpoints, the name of the folder containing pth file will be "bmnet+_pretrained".
+                           # If you modify the folder name, set exp to the new folder name. If you want to test a trained model with our
+                           # training code, set the corresponding exp name and snapshot directory. Model configuration shall be kept the same.
+  snapshot: "DIR_FOR_YOUR_CHECKPOINTS" # The directory containing all the training logs and models. Must be an existing directory. 
+
+DATASET:
+  name: "FSC147"
+  list_train: "DIR_OF_FSC147_DATASET/train.txt" 
+  list_val: "DIR_OF_FSC147_DATASET/val.txt"
+  list_test: "DIR_OF_FSC147_DATASET/test.txt" # If you want to evaluate model on validation set, modify "test.txt" to "val.txt".
+  exemplar_number: 3
+  downsampling_rate: 1
+
+MODEL:
+  backbone: "resnet50"
+  epf_extractor: "direct_pooling"
+  fix_bn: True
+  ep_scale_embedding: False
+  ep_scale_number: 20
+  use_bias: True
+  refiner: "self_similarity_module"
+  matcher: "dynamic_similarity_matcher"
+  counter: "density_x16"
+  backbone_layer: "layer3"
+  hidden_dim: 256
+  refiner_layers: 1
+  matcher_layers: 1
+  refiner_proj_dim: 32
+  matcher_proj_dim: 256
+  dynamic_proj_dim: 128
+  counter_dim: 257
+  repeat_times: 1
+  pretrain: True
+
+VAL:
+  evaluate_only: True
+  resume: "model_best.pth"
+  visualization: False
+
+VG:
+  model_name: "TransVG"
+  backbone: "resnet50"
+  dilation: False
+  position_embedding: "sine"
+  enc_layers: 6
+  dec_layers: 0
+  dim_feedforward: 2048
+  hidden_dim: 256
+  dropout: 0.1
+  nheads: 8
+  num_queries: 100
+  imsize: 640
+  emb_size: 512
+  bert_enc_num: 12
+  detr_enc_num: 6
+  vl_dropout: 0.1
+  vl_nheads: 8
+  vl_hidden_dim: 256
+  vl_dim_feedforward: 2048
+  vl_enc_layers: 6
+  max_query_len: 20
+  lr_bert: 1e-5
+  lr_visu_cnn: 1e-5
+  lr_visu_tra: 1e-5
+  pre_norm: False
+  bert_model: "bert-base-uncased"
+
+  detr_model: "./saved_models/detr-r50.pth"
